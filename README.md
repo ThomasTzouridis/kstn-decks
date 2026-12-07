@@ -1,17 +1,17 @@
 # KSTN Digital decks
 
 Built 2026-12-07 for KSTN Digital's LinkedIn campaign (senders Nikhil Kullar, Keshav Bhopla, Sonia Bhopla; offer from message 1: +20% private treatment revenue in 90 days, or the practice pays nothing and KSTN transfers £1,000).
-Same engine as AdVerdict / SharePay / Vistamails (reveal.js 1280x720 + phone mode). KSTN look from kstndigital.com: bg #0d0e0e, gold #d5b268, white headlines, gray #9ca3af body, Outfit / DM Sans, mark in `assets/logos/kstn_mark.png`.
+Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light blue `#9ED6FF` instead of the C&F yellow. White paper, ink `#131410`, Big Shoulders Display / Chivo / Chivo Mono, KSTN wordmark `assets/logos/kstn_ink.png`. No "reply on LinkedIn" line anywhere.
 
-4 slides: Cover (KSTN x lead, site screenshot or the "every new enquiry" card) · How we work (3 steps + the message 1 offer) · What it did for other practices (anonymised UK implant provider, Bradstowe Dental, Smile London) · Let's talk (Keshav, Cal.com keshav-bhopla-pucct2/30min).
-Only the lead slots change: company, first and last name, optional logo, optional screenshot, sender.
+4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip Keshav, Jess, Lea, Leiken) · The offer (message 1 guarantee + Call, Audit & assessment, Proposal) · Results for dental practices (anonymised UK implant provider, Bradstowe Dental, Smile London x2) · Let's talk (Book a call to Keshav's Cal.com keshav-bhopla-pucct2/30min with utm tags, Keshav's photo for every sender, the brief keeps Nikhil out of the deck).
+Only the lead slots change: company, full name, logo. Template made by porting `../Craze & Friends/_src/template.html` (port script kept out of the repo, every KSTN change lives in `_src/template.html`).
 
 ## Building a deck (from `_src`)
 1. `py tools/slug.py "<Company>" <First> <Last>` -> slug
 2. `specs/<slug>.json` with slug, company, first_name, last_name, sender (fields documented in `build.py`)
-3. Optional screenshot and logo need Playwright Chromium, which is on automation-hub-01, not the PC:
-   `python3 tools/shot.py <slug> ../assets/shots https://<domain>` and
-   `python3 tools/logo.py <slug> "<Company>" https://<domain> --bg #0d0e0e --out ../assets/leadlogos --preview ../assets/leadlogos/_preview --spec specs/<slug>.json --badge-key logo_badge --on-none remove`
+3. Lead logo, ALWAYS via the tool (SOP Lead Logo), needs Playwright Chromium, which is on automation-hub-01, not the PC:
+   `python3 tools/logo.py <slug> "<Company>" https://<domain> --bg #ffffff --out ../assets/clients --on-none text --spec specs/<slug>.json`
+   No usable logo = the tool writes the company name as text. build.py refuses any other file.
 4. `py build.py specs/<slug>.json` -> `../<slug>/index.html`
 
 Visual check: also on the server (screenshot desktop 1280x720 and phones 390x844, 360x640), never on the PC.
