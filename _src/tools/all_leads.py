@@ -1,31 +1,29 @@
 # -*- coding: utf-8 -*-
-"""Pre-build one AdVerdict deck for EVERY lead in the AdVerdict HeyReach campaigns (Thomas, 2026-11-15:
+"""Pre-build one KSTN Digital deck for EVERY lead in the KSTN HeyReach lists (same flow as AdVerdict, 2026-11-15:
 "if I ask for a presentation for this lead, it is already ready").
 
     py tools/all_leads.py pull            # HeyReach lists + Prospeo sheet -> leads.json (in OUT_DIR)
-    py tools/all_leads.py shots           # screenshots of every lead website, 12 in parallel, rerun-safe
+    py tools/all_leads.py shots           # prints the server commands: bulk_shot.py runs on automation-hub-01 (no Chromium on the PC)
     py tools/all_leads.py build           # specs/<slug>.json for every lead ("auto" specs rewritten, hand-made ones untouched) + build all + index
 
 Sources:
-  HeyReach workspace AdVerdict (HEYREACH_ADVERDICT_API_KEY in AIOS .env): list 1150153 = campaign 728282 Mykolas Belickas,
-  list 1150152 = campaign 728283 Augustas Labanauskas. HeyReach has no website, so the domain comes from the Prospeo
-  sheet the leads were pulled from (matched on the personal LinkedIn URL).
-  Company name = HeyReach custom field normalizedcompanyname (the name the LinkedIn message uses).
+  HeyReach workspace KSTN (HEYREACH_KSTN_API_KEY in AIOS .env, workspace 175674): list 1275332 Nikhil Kullar,
+  1275333 Keshav Bhopla, 1275334 Sonia Bhopla. Every lead carries the custom fields normalizedCompanyName (the name the
+  LinkedIn message uses), person_first_name (cleaned, no "Dr") and company_domain.
 Shots: assets/shots/<domain-key>.jpg, one per domain (several leads of one company share it). No website or no
-usable shot = the deck shows the verdict card on the cover.
+usable shot = the deck shows the "every new enquiry" card on the cover.
 Index (lead -> deck URL) goes to the sales resource folder, never into this public repo:
-  AIOS\\brain\\notes\\sales-resources\\adverdict\\deck_index.csv (+ Drive Sales Resources / AdVerdict).
+  AIOS\\brain\\notes\\sales-resources\\kstn\\deck_index.csv.
 """
 import csv, json, os, re, subprocess, sys, urllib.request, concurrent.futures as cf
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__)); SRC = os.path.dirname(HERE); ROOT = os.path.dirname(SRC)
 sys.path.insert(0, HERE); from slug import slug as mkslug
-AIOS = r'C:\Users\Thomas\Desktop\AIOS'
-OUT_DIR = os.path.join(AIOS, 'brain', 'notes', 'sales-resources', 'adverdict')
-LISTS = [(1150153, 'Mykolas Belickas'), (1150152, 'Augustas Labanauskas')]
-PROSPEO_SHEET = '1lh60dT36udhZtXwT3T-BdRzT_SOGJET5MbjMxbjcN4Q'   # Prospeo India Advertising-Marketing ... 2026-11-11
-SHOTS = os.path.join(ROOT, 'assets', 'shots'); RAW = os.path.join(os.environ['TEMP'], 'advshots')
-BASE = 'https://adverdict-cases.com/'
+AIOS = r'C:\Users\anejm\Desktop\AIOS'
+OUT_DIR = os.path.join(AIOS, 'brain', 'notes', 'sales-resources', 'kstn')
+LISTS = [(1275332, 'Nikhil Kullar'), (1275333, 'Keshav Bhopla'), (1275334, 'Sonia Bhopla')]
+SHOTS = os.path.join(ROOT, 'assets', 'shots'); RAW = os.path.join(os.environ['TEMP'], 'kstnshots')
+BASE = 'https://kstn-cases.com/'
 
 
 def env():
@@ -51,25 +49,22 @@ def name(s):
 
 
 def pull():
-    key = env()['HEYREACH_ADVERDICT_API_KEY']
+    key = env()['HEYREACH_KSTN_API_KEY']
     def post(p, b):
         r = urllib.request.Request('https://api.heyreach.io/api/public/' + p, data=json.dumps(b).encode(),
                                    headers={'X-API-KEY': key, 'Content-Type': 'application/json', 'Accept': 'application/json'})
         return json.load(urllib.request.urlopen(r, timeout=60))
-    sys.path.insert(0, AIOS); from google_auth import get_creds; from googleapiclient.discovery import build
-    v = build('sheets', 'v4', credentials=get_creds()).spreadsheets().values().get(spreadsheetId=PROSPEO_SHEET, range="'Leads'").execute()['values']
-    pm = {li(r.get('Person LinkedIn')): r for r in (dict(zip(v[0], x)) for x in v[1:])}
     leads = []
     for lid, sender in LISTS:
         off = 0
         while True:
             d = post('list/GetLeadsFromList', {'listId': lid, 'offset': off, 'limit': 1000}); it = d.get('items') or []
             for x in it:
-                cf_ = {f.get('name'): f.get('value') for f in (x.get('customFields') or [])}
-                p = pm.get(li(x['profileUrl']), {})
-                dom = (p.get('Company Domain') or p.get('Company Website') or '').strip()
-                leads.append({'sender': sender, 'first_name': (x.get('firstName') or '').strip(), 'last_name': (x.get('lastName') or '').strip(),
-                              'company': cap((cf_.get('normalizedcompanyname') or x.get('companyName') or p.get('Company Name') or '').strip()),
+                cf_ = {(f.get('name') or '').lower(): (f.get('value') or '').strip() for f in (x.get('customFields') or [])}
+                dom = cf_.get('company_domain', '')
+                first = cf_.get('person_first_name') or re.sub(r'^dr\.?\s+', '', (x.get('firstName') or '').strip(), flags=re.I)
+                leads.append({'sender': sender, 'first_name': first, 'last_name': (x.get('lastName') or '').strip(),
+                              'company': cap((cf_.get('normalizedcompanyname') or x.get('companyName') or '').strip()),
                               'linkedin': x['profileUrl'], 'domain': re.sub(r'^https?://(www\.)?', '', dom).rstrip('/'), 'heyreach_id': x['id']})
             off += len(it)
             if not it or off >= d.get('totalCount', 0):
@@ -80,11 +75,14 @@ def pull():
 
 
 def shots():
-    # bulk_shot.py: one Chromium, 24 tabs (shot.py one process per site took ~3.5 h for 2,542 domains)
-    subprocess.run(['py', os.path.join(HERE, 'bulk_shot.py')])
+    # bulk_shot.py: one Chromium, 24 tabs. Chromium lives on automation-hub-01, not the PC: copy leads.json up,
+    # run it there, copy the raw folder back into RAW, then run build.
+    print(f'scp "{os.path.join(OUT_DIR, "leads.json")}" thomastzouridis@100.127.216.43:/tmp/kstn_leads.json')
+    print('ssh thomastzouridis@100.127.216.43 "python3 <repo>/_src/tools/bulk_shot.py /tmp/kstn_leads.json /tmp/kstnshots"')
+    print(f'then copy /tmp/kstnshots/* into {RAW} and run: py tools/all_leads.py build')
 
 
-# parked, for sale, dead or placeholder pages never go on a cover (the deck falls back to the verdict card)
+# parked, for sale, dead or placeholder pages never go on a cover (the deck falls back to the enquiry card)
 JUNK = re.compile(r"domain (is )?for sale|buy this domain|this domain (name )?(may be|is) for sale|parked (free|domain)|"
                   r"domain has expired|account (has been )?suspended|website (is )?(coming soon|under construction)|"
                   r"^\s*coming soon|under maintenance|404|page not found|not found|default (web )?page|index of /|"
@@ -155,7 +153,7 @@ def build_all():
         paths.append(p)
         sp = json.load(open(p, encoding='utf-8'))
         rows.append({'name': f"{l['first_name']} {l['last_name']}".strip(), 'company': sp['company'], 'sender': l['sender'],
-                     'deck_url': BASE + s + '/', 'website_shot': 'yes' if sp.get('shot') else 'no (verdict card)',
+                     'deck_url': BASE + s + '/', 'website_shot': 'yes' if sp.get('shot') else 'no (enquiry card)',
                      'domain': l['domain'], 'linkedin': l['linkedin'], 'heyreach_id': l['heyreach_id']})
     for i in range(0, len(paths), 150):
         r = subprocess.run(['py', os.path.join(SRC, 'build.py')] + paths[i:i + 150], capture_output=True, text=True, encoding='utf-8')

@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """Bulk website screenshots for all_leads.py (2026-11-15): ONE headless Chromium, 24 tabs in parallel, reuses the
-popup, consent, bot check and blank logic of shot.py. Writes <TEMP>/advshots/<domain-key>_1.jpg (+ _meta.json with
+popup, consent, bot check and blank logic of shot.py. Writes <rawdir>/<domain-key>_1.jpg (+ _meta.json with
 final url, title, first text for the parked/dead page filter) or <domain-key>.fail. Rerun-safe: skips what exists.
+    python3 bulk_shot.py <leads.json> <rawdir>      (on automation-hub-01, where Chromium is)
 """
 import asyncio, json, os, re, sys
 SHOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'shot.py')
@@ -10,8 +11,8 @@ src=src.replace('slug, out = sys.argv[1], sys.argv[2]; urls = sys.argv[3:]','').
 g={'__name__':'x'}; exec(src,g)
 from playwright.async_api import async_playwright
 from PIL import Image
-RAW=os.environ['TEMP']+r'\advshots'
-L=json.load(open(r'C:\Users\Thomas\Desktop\AIOS\brain\notes\sales-resources\adverdict\leads.json',encoding='utf-8'))
+RAW=sys.argv[2]; os.makedirs(RAW,exist_ok=True)
+L=json.load(open(sys.argv[1],encoding='utf-8'))
 dk=lambda d:re.sub(r'[^a-z0-9]+','-',re.sub(r'^https?://(www\.)?','',d.lower()).split('/')[0]).strip('-')
 doms={dk(l['domain']):'https://'+l['domain'] for l in L if l['domain']}
 todo=[(k,u) for k,u in doms.items() if not os.path.exists(f'{RAW}/{k}_1.jpg') and not os.path.exists(f'{RAW}/{k}.fail')]
