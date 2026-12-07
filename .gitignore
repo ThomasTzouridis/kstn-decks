@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+__pycache__/
+_private/
+_src/auto/runs/
+_src/auto/sp_poll.lock
+_src/tools/__pycache__/
+assets/leadlogos/_preview/
