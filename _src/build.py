@@ -3,7 +3,7 @@
 Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light blue #9ED6FF instead of the yellow.
 4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (message 1: 3 process steps + "if we
 miss the 20% you pay nothing and we send you £1,000"), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
-logos in assets/cases), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
+each with its website as the picture, assets/cases/<slug>.jpg), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
 LinkedIn" line anywhere.
 The last slide shows the sender the lead is talking to on LinkedIn (Thomas 2026-12-08), photos from HeyReach / the team set.
 
@@ -24,11 +24,11 @@ BOOK = 'https://cal.com/keshav-bhopla-pucct2/30min'
 SENDERS = {  # HeyReach sender -> (title, photo in assets/team, focus). Keshav = CEO (Thomas 2026-12-08), Nikhil = partner.
     'Keshav Bhopla': ('CEO', 'keshav.jpg', '50% 15%'),
     'Nikhil Kullar': ('Partner', 'nikhil.jpg', '50% 30%'),
-    'Sonia Bhopla': ('KSTN Digital', 'sonia.jpg', '50% 30%'),
     'Lea Fernando': ('KSTN Digital', 'lea.jpg', '50% 20%'),
     'Jessica Cabrera': ('KSTN Digital', 'jess.jpg', '50% 20%'),
     'Leiken Whitehead': ('KSTN Digital', 'leiken.jpg', '50% 15%'),
 }
+SHOW_AS = {'Sonia Bhopla': 'Keshav Bhopla'}  # Thomas 2026-12-08: her only photo is 100px, the calendar owner (Keshav) fronts her leads
 
 
 def logo_tag(f, company):
@@ -49,19 +49,14 @@ def logo_tag(f, company):
     return f'<img class="clogo" src="../assets/clients/{f}" alt="{html.escape(company)}" style="height:{lh:.3f}em;width:{lh*r:.3f}em">'
 
 
-def case_logos(tpl):
-    """Case study logos on the dark results tiles: same hard gate, checked against the tile colour."""
+def case_pics(tpl):
+    """Case pictures on the results slide: each clinic's own website (tools/shot.py on the hub), must exist."""
     import re
-    sys.path.insert(0, os.path.join(HERE, 'tools')); from logo import guard, checked
-    for f in sorted(set(re.findall(r'\.\./assets/cases/([\w.-]+\.png)', tpl))):
-        p = os.path.join(ROOT, 'assets', 'cases', f)
-        if not os.path.exists(p): sys.exit(f'{f}: case logo missing in assets/cases')
-        meta, bad = checked(p)
-        if not bad: bad = guard(p, '#131410')
-        if bad: sys.exit(f'{f}: case logo is {bad}. Run: py tools/logo.py {f[:-4]} "<Company>" <website> --bg #131410 --out ../assets/cases --on-none text')
+    for f in sorted(set(re.findall(r'\.\./assets/cases/([\w.-]+\.jpg)', tpl))):
+        if not os.path.exists(os.path.join(ROOT, 'assets', 'cases', f)): sys.exit(f'{f}: case picture missing in assets/cases')
 
 
-case_logos(open(os.path.join(HERE, 'template.html'), encoding='utf-8').read())
+case_pics(open(os.path.join(HERE, 'template.html'), encoding='utf-8').read())
 for path in sys.argv[1:]:
     sp = json.load(open(path, encoding='utf-8'))
     e = html.escape
@@ -72,6 +67,7 @@ for path in sys.argv[1:]:
     if not sp.get('logo'): sys.exit(f"{path}: logo missing (assets/clients/<file>, made by tools/logo.py)")
     co = e(sp['company'])
     sn = sp.get('sender', '').strip()
+    sn = SHOW_AS.get(sn, sn)
     if sn not in SENDERS: sys.exit(f"{path}: sender {sn!r} unknown, add it to SENDERS")
     sr, sf, spos = SENDERS[sn]
     if not os.path.exists(os.path.join(ROOT, 'assets', 'team', sf)): sys.exit(f'sender photo missing: assets/team/{sf}')

@@ -180,17 +180,15 @@ html.cfphone .vgrid.six .case h3{margin-top:6px}
 .track{display:flex;gap:4cqw;width:max-content;animation:roll 40s linear infinite}
 .track img{height:3cqw;width:auto;display:block}
 .vgrid.three{grid-template-columns:repeat(3,1fr);gap:2.4cqw}
-.vid.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.6cqw;background:var(--ink);height:17cqw;margin-bottom:.9cqw;cursor:default}
-.vid.tile::before{content:none}
-.tile .cl{position:relative;display:block;height:5.6cqw;max-width:62%;width:auto;object-fit:contain;object-position:left center}
-.tile .big{position:relative;font:800 6.4cqw/.85 var(--display);color:var(--hi)}
+.vid.shot{height:18cqw;background-color:#fff;background-position:center top;box-shadow:0 0 0 1px rgba(19,20,16,.12);margin-bottom:.6cqw;cursor:default}
 .vgrid.three .case h3{margin-top:.4cqw}
-.vgrid.three .case p{font-size:1.3cqw}
-html.cfphone .vgrid.three{grid-template-columns:1fr;gap:18px}
-html.cfphone .vid.tile{padding:12px;height:120px;margin-bottom:8px}
-html.cfphone .tile .cl{height:42px}
-html.cfphone .tile .big{font-size:46px}
-html.cfphone .vgrid.three .case p{font-size:13px}
+.vgrid.three .case p:not(.num){font-size:1.3cqw;margin:0}
+html.cfphone .vgrid.three{grid-template-columns:1fr!important;gap:16px}
+html.cfphone .vgrid.three .card{display:grid;grid-template-columns:44% minmax(0,1fr);grid-auto-rows:min-content;column-gap:12px;row-gap:4px;align-content:start}
+html.cfphone .vgrid.three .card>*{grid-column:2;margin:0}
+html.cfphone .vgrid.three .card>.vid.shot{grid-column:1;grid-row:1/span 4;height:auto!important;aspect-ratio:16/11;margin:0}
+html.cfphone .vgrid.three .card>.num{justify-self:start}
+html.cfphone .vgrid.three .case p:not(.num){font-size:13px}
 @keyframes roll{to{transform:translateX(-50%)}}
 
 /* talk */
@@ -205,7 +203,7 @@ h2 .mark{background:linear-gradient(var(--hi),var(--hi)) 0 50%/100% .9em no-repe
 .talk .pair{display:flex;align-items:center;flex-wrap:nowrap;gap:1.6cqw;font-size:3.8cqw}
 .talk .co{font-size:2.8cqw}
 .contact{font:400 1.15cqw/1.6 var(--mono);color:var(--muted)}
-.talk .r{position:relative;background:#1a1a18 url(../assets/team/sonia.jpg) 50% 30%/cover no-repeat}
+.talk .r{position:relative;background:#1a1a18 url(../assets/team/keshav.jpg) 50% 15%/cover no-repeat}
 .talk .r figcaption{position:absolute;left:2.4cqw;bottom:2.4cqw;display:flex;flex-direction:column;gap:.3cqw;background:var(--paper);padding:1cqw 1.4cqw}
 .talk .r b{font:800 1.9cqw/1 var(--display);text-transform:uppercase}
 .talk .r span{font:400 1cqw var(--mono);color:var(--muted)}
@@ -401,7 +399,7 @@ html.cfphone #nxt span:last-of-type{overflow:hidden;text-overflow:ellipsis}
 
 <section aria-label="Our results"><div class="s top">
   <h2 class="in">Results for <span class="mark">dental practices</span></h2>
-  <div class="cases vgrid three in"><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/safe-smile-implants.png" alt="Safe Smile Implants"><span class="big">£5.22</span></div><h3>Safe Smile Implants</h3><p>Per implant enquiry from Meta ads. 316 enquiries in 15 weeks, 46% booked a free consultation.</p></div><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/bradstowe-dental.png" alt="Bradstowe Dental"><span class="big">20x</span></div><h3>Bradstowe Dental</h3><p>More organic traffic in 4 months from SEO. Full mouth implant enquiries at about £65.</p></div><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/smile-london.png" alt="Smile London"><span class="big">10x</span></div><h3>Smile London</h3><p>More organic traffic in 7 months. 14.8% of chatbot leads book a consultation (industry: 2 to 4%).</p></div></div>
+  <div class="cases vgrid three in"><div class="case card"><div class="vid shot" role="img" aria-label="Safe Smile Implants website" style="background-image:url(../assets/cases/safe-smile-implants.jpg)"></div><h3>Safe Smile Implants</h3><p class="num">£5.22 per enquiry</p><p>Meta ads for implants. 316 enquiries in 15 weeks, 46% booked a free consultation.</p></div><div class="case card"><div class="vid shot" role="img" aria-label="Bradstowe Dental website" style="background-image:url(../assets/cases/bradstowe-dental.jpg)"></div><h3>Bradstowe Dental</h3><p class="num">20x organic traffic</p><p>SEO in 4 months. Full mouth implant enquiries at about £65.</p></div><div class="case card"><div class="vid shot" role="img" aria-label="Smile London website" style="background-image:url(../assets/cases/smile-london.jpg)"></div><h3>Smile London</h3><p class="num">10x organic traffic</p><p>SEO in 7 months. 14.8% of chatbot leads book a consultation (industry: 2 to 4%).</p></div></div>
 </div></section>
 
 <section aria-label="Let's talk"><div class="s talk">
@@ -411,7 +409,7 @@ html.cfphone #nxt span:last-of-type{overflow:hidden;text-overflow:ellipsis}
     <div class="pair in"><img class="wm" src="../assets/logos/kstn_ink.png" alt="KSTN Digital"><span class="x">×</span><img class="clogo" src="../assets/clients/kingston-dental-clinic-matin-ahmadi.png" alt="Kingston Dental Clinic" style="height:0.319em;width:3.600em"></div>
     <p class="contact in"><a href="https://kstndigital.com" target="_blank" rel="noopener">kstndigital.com</a></p>
   </div>
-  <figure class="r" style="margin:0" role="img" aria-label="Sonia Bhopla"><figcaption><b>Sonia Bhopla</b><span>KSTN Digital</span></figcaption></figure>
+  <figure class="r" style="margin:0" role="img" aria-label="Keshav Bhopla"><figcaption><b>Keshav Bhopla</b><span>CEO</span></figcaption></figure>
 </div></section>
 
 </section></div></div>
