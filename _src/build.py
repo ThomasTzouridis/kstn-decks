@@ -5,7 +5,7 @@ Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light bl
 miss the 20% you pay nothing and we send you £1,000"), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
 logos in assets/cases), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
 LinkedIn" line anywhere.
-The last slide always shows Keshav: he takes every call, and the brief keeps Nikhil out of the deck.
+The last slide shows the sender the lead is talking to on LinkedIn (Thomas 2026-12-08), photos from HeyReach / the team set.
 
 Spec fields (JSON):
   slug        folder name and URL part (required), <company>-<first>-<last> via tools/slug.py
@@ -14,14 +14,21 @@ Spec fields (JSON):
   logo        file in assets/clients/, ALWAYS written by tools/logo.py (required):
               py tools/logo.py <slug> "<Company>" https://<domain> --bg #ffffff --out ../assets/clients --on-none text --spec specs/<slug>.json
               No usable logo = the tool writes the company name as text.
-  sender      the HeyReach sender (kept for the record, the deck shows Keshav for every sender)
+  sender      the HeyReach sender (required): name, title and photo on the last slide come from SENDERS
   booking_url optional, default Keshav's Cal.com with utm tags (utm_content = slug)
 """
 import json, sys, os, html, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BG = '#ffffff'   # the slide paper, the logo tool checks against it
 BOOK = 'https://cal.com/keshav-bhopla-pucct2/30min'
-SENDER = ("Keshav Bhopla", "CEO", 'keshav.jpg')   # title: Thomas 2026-12-08
+SENDERS = {  # HeyReach sender -> (title, photo in assets/team, focus). Keshav = CEO (Thomas 2026-12-08), Nikhil = partner.
+    'Keshav Bhopla': ('CEO', 'keshav.jpg', '50% 15%'),
+    'Nikhil Kullar': ('Partner', 'nikhil.jpg', '50% 30%'),
+    'Sonia Bhopla': ('KSTN Digital', 'sonia.jpg', '50% 30%'),
+    'Lea Fernando': ('KSTN Digital', 'lea.jpg', '50% 20%'),
+    'Jessica Cabrera': ('KSTN Digital', 'jess.jpg', '50% 20%'),
+    'Leiken Whitehead': ('KSTN Digital', 'leiken.jpg', '50% 15%'),
+}
 
 
 def logo_tag(f, company):
@@ -64,13 +71,15 @@ for path in sys.argv[1:]:
     if not full: sys.exit(f"{path}: full_name missing (cover says Prepared for <full name>)")
     if not sp.get('logo'): sys.exit(f"{path}: logo missing (assets/clients/<file>, made by tools/logo.py)")
     co = e(sp['company'])
-    sn, sr, sf = SENDER
+    sn = sp.get('sender', '').strip()
+    if sn not in SENDERS: sys.exit(f"{path}: sender {sn!r} unknown, add it to SENDERS")
+    sr, sf, spos = SENDERS[sn]
     if not os.path.exists(os.path.join(ROOT, 'assets', 'team', sf)): sys.exit(f'sender photo missing: assets/team/{sf}')
     q = urllib.parse.urlencode({'utm_source': 'linkedin', 'utm_medium': 'deck', 'utm_campaign': 'kstn', 'utm_content': sp['slug']})
     book = sp.get('booking_url') or f'{BOOK}?{q}'
     out = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
     for k, v in {'COMPANY': co, 'PREPARED': e(full), 'LOGO': logo_tag(sp['logo'], sp['company']), 'BOOKING_URL': e(book),
-                 'SENDER_NAME': sn, 'SENDER_ROLE': sr, 'SENDER_PHOTO': sf, 'SENDER_POS': '50% 15%'}.items():
+                 'SENDER_NAME': sn, 'SENDER_ROLE': sr, 'SENDER_PHOTO': sf, 'SENDER_POS': spos}.items():
         out = out.replace('{{' + k + '}}', v)
     if '{{' in out: sys.exit(f'{path}: placeholder left: ' + out[out.index('{{'):out.index('{{') + 30])
     d = os.path.join(ROOT, sp['slug']); os.makedirs(d, exist_ok=True)
