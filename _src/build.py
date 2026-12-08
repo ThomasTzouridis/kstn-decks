@@ -1,8 +1,8 @@
 """Build one KSTN Digital deck per spec: py build.py specs/<slug>.json -> ../<slug>/index.html
 
 Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light blue #9ED6FF instead of the yellow.
-4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (message 1: 3 process steps + "if we
-miss the 20% you pay nothing and we send you £1,000"), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
+4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (Keshav 2026-12-08: 15 booked consultations in the
+first 30 days of ads or the first month's fee back; 3 process steps + the guarantee bar), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
 each with its website as the picture, assets/cases/<slug>.jpg), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
 LinkedIn" line anywhere.
 The last slide shows the sender the lead is talking to on LinkedIn (Thomas 2026-12-08), photos from HeyReach / the team set.
