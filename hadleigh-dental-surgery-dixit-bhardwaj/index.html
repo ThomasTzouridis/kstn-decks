@@ -179,13 +179,18 @@ html.cfphone .vgrid.six .case h3{margin-top:6px}
 .vgrid.open~.marquee,.vgrid.open~.quote{max-height:0;margin-top:0;padding-top:0;border-top-width:0;opacity:0}
 .track{display:flex;gap:4cqw;width:max-content;animation:roll 40s linear infinite}
 .track img{height:3cqw;width:auto;display:block}
-.vid.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.2cqw;background:var(--ink);height:14cqw;margin-bottom:.9cqw}
+.vgrid.three{grid-template-columns:repeat(3,1fr);gap:2.4cqw}
+.vid.tile{display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:1.6cqw;background:var(--ink);height:17cqw;margin-bottom:.9cqw;cursor:default}
 .vid.tile::before{content:none}
-.tg{position:relative;font:500 1cqw var(--mono);letter-spacing:.1em;text-transform:uppercase;color:#fff;opacity:.7}
-.tile .big{position:relative;font:800 6cqw/.85 var(--display);color:var(--hi)}
-html.cfphone .tg{font-size:10px}
-html.cfphone .vid.tile{padding:10px;height:118px;margin-bottom:8px}
-html.cfphone .tile .big{font-size:44px}
+.tile .cl{position:relative;display:block;height:5.6cqw;max-width:62%;width:auto;object-fit:contain;object-position:left center}
+.tile .big{position:relative;font:800 6.4cqw/.85 var(--display);color:var(--hi)}
+.vgrid.three .case h3{margin-top:.4cqw}
+.vgrid.three .case p{font-size:1.3cqw}
+html.cfphone .vgrid.three{grid-template-columns:1fr;gap:18px}
+html.cfphone .vid.tile{padding:12px;height:120px;margin-bottom:8px}
+html.cfphone .tile .cl{height:42px}
+html.cfphone .tile .big{font-size:46px}
+html.cfphone .vgrid.three .case p{font-size:13px}
 @keyframes roll{to{transform:translateX(-50%)}}
 
 /* talk */
@@ -325,6 +330,25 @@ html.cfphone .talk .r span{font-size:10px}
 .offer b{font:800 2.6cqw/1 var(--display);text-transform:uppercase}
 .offer b .mark{padding:0 .15em}
 .offer p{font-size:1.25cqw;line-height:1.4;margin:0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2.8cqw}
+.how .k{background:var(--tile);padding:1.8cqw 1.8cqw 2cqw;display:flex;flex-direction:column;gap:.9cqw}
+.how .n{display:flex;align-items:baseline;gap:.8cqw}
+.how .n i{font:800 2.2cqw/1 var(--display);font-style:normal;background:var(--hi);padding:0 .25em}
+.how .n b{font:800 2.1cqw/1 var(--display);text-transform:uppercase}
+.how p{font-size:1.3cqw;line-height:1.4;margin:0}
+.guar{margin-top:1.4cqw;background:var(--ink);color:#fff;padding:1.9cqw 2.2cqw;display:flex;flex-direction:column;gap:.7cqw}
+.guar .lab{font:500 .95cqw var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.guar b{font:800 3cqw/1 var(--display);text-transform:uppercase}
+.guar .hl{color:var(--hi)}
+.guar p{font-size:1.25cqw;line-height:1.4;margin:0;color:rgba(255,255,255,.75)}
+html.cfphone .how{grid-template-columns:1fr;gap:8px;margin-top:14px}
+html.cfphone .how .k{padding:12px 14px 14px;gap:6px}
+html.cfphone .how .n i{font-size:18px}
+html.cfphone .how .n b{font-size:17px}
+html.cfphone .how p,html.cfphone .guar p{font-size:13px}
+html.cfphone .guar{margin-top:8px;padding:14px;gap:6px}
+html.cfphone .guar .lab{font-size:9px}
+html.cfphone .guar b{font-size:24px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2.2cqw;border-top:.12cqw solid var(--line);padding-top:1.8cqw}
 .steps .k{display:flex;flex-direction:column;gap:.5cqw}
 .steps .n{display:flex;align-items:baseline;gap:.8cqw}
@@ -362,22 +386,22 @@ html.cfphone #nxt span:last-of-type{overflow:hidden;text-overflow:ellipsis}
 
 <section aria-label="The offer"><div class="s">
   <div class="eyebrow in">The offer for Hadleigh Dental Surgery</div>
-  <h2 class="in">Private treatment revenue up 20% in 90 days, <span class="mark">or you get paid</span>.</h2>
-  <div class="offer in">
-    <div class="o"><span class="lab">The target</span><b><span class="mark">+20%</span> private treatment revenue</b><p>Within 90 days of the start date, measured against the baseline we capture on day one.</p></div>
-    <div class="o"><span class="lab">The condition</span><b>You run our full setup</b><p>The ads, our team calling every enquiry and the free online consultations, for the full 90 days.</p></div>
-    <div class="o"><span class="lab">If we miss it</span><b>You pay nothing <span class="mark">+&nbsp;£1,000</span></b><p>Every fee paid to KSTN Digital goes back, plus £1,000 transferred to Hadleigh Dental Surgery's bank account.</p></div>
+  <h2 class="in"><span class="mark">20% more</span> private treatment revenue in 90 days</h2>
+  <div class="how in">
+    <div class="k"><div class="n"><i>1</i><b>We run your ads</b></div><p>Meta ads for your private treatments bring in new enquiries.</p></div>
+    <div class="k"><div class="n"><i>2</i><b>We call every enquiry</b></div><p>A person on our team calls each one and books a free online consultation.</p></div>
+    <div class="k"><div class="n"><i>3</i><b>You treat the patients</b></div><p>Consulted patients come to Hadleigh Dental Surgery ready to talk about treatment.</p></div>
   </div>
-  <div class="steps in">
-    <div class="k"><div class="n"><i>1</i><b>Call</b></div><p>We go through where Hadleigh Dental Surgery stands today: treatments, enquiries and how they are handled.</p><span class="t">30 minutes</span></div>
-    <div class="k"><div class="n"><i>2</i><b>Audit &amp; assessment</b></div><p>We audit your ads, website and enquiry handling and set out what the first 90 days look like.</p><span class="t">7 business days from access</span></div>
-    <div class="k"><div class="n"><i>3</i><b>Proposal</b></div><p>Based on the audit: scope, deliverables, fee, term and the guarantee in writing.</p><span class="t">Presented on one call</span></div>
+  <div class="guar in">
+    <span class="lab">If we miss the 20%</span>
+    <b>You pay nothing and we send you <span class="hl">£1,000</span></b>
+    <p>The only condition: you run our full setup for the 90 days.</p>
   </div>
 </div></section>
 
 <section aria-label="Our results"><div class="s top">
   <h2 class="in">Results for <span class="mark">dental practices</span></h2>
-  <div class="cases vgrid in"><div class="case card"><div class="vid tile"><span class="tg">Meta ads · implants</span><span class="big">£5.22</span></div><h3>UK implant provider</h3><p>per implant enquiry: 316 enquiries in 15 weeks, 46% booked a free consultation</p></div><div class="case card"><div class="vid tile"><span class="tg">SEO · full mouth implants</span><span class="big">20x</span></div><h3>Bradstowe Dental</h3><p>organic traffic in 4 months, full mouth implant enquiries at about £65</p></div><div class="case card"><div class="vid tile"><span class="tg">Website · chatbot · SEO</span><span class="big">10x</span></div><h3>Smile London</h3><p>organic traffic in 7 months at a Harley Street clinic we invested in</p></div><div class="case card"><div class="vid tile"><span class="tg">Chatbot · consultations</span><span class="big">14.8%</span></div><h3>Smile London</h3><p>of chatbot leads book a consultation, against 2 to 4% industry average</p></div></div>
+  <div class="cases vgrid three in"><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/safe-smile-implants.png" alt="Safe Smile Implants"><span class="big">£5.22</span></div><h3>Safe Smile Implants</h3><p>Per implant enquiry from Meta ads. 316 enquiries in 15 weeks, 46% booked a free consultation.</p></div><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/bradstowe-dental.png" alt="Bradstowe Dental"><span class="big">20x</span></div><h3>Bradstowe Dental</h3><p>More organic traffic in 4 months from SEO. Full mouth implant enquiries at about £65.</p></div><div class="case card"><div class="vid tile"><img class="cl" src="../assets/cases/smile-london.png" alt="Smile London"><span class="big">10x</span></div><h3>Smile London</h3><p>More organic traffic in 7 months. 14.8% of chatbot leads book a consultation (industry: 2 to 4%).</p></div></div>
 </div></section>
 
 <section aria-label="Let's talk"><div class="s talk">
@@ -387,7 +411,7 @@ html.cfphone #nxt span:last-of-type{overflow:hidden;text-overflow:ellipsis}
     <div class="pair in"><img class="wm" src="../assets/logos/kstn_ink.png" alt="KSTN Digital"><span class="x">×</span><img class="clogo" src="../assets/clients/hadleigh-dental-surgery-dixit-bhardwaj.png" alt="Hadleigh Dental Surgery" style="height:0.800em;width:1.348em"></div>
     <p class="contact in"><a href="https://kstndigital.com" target="_blank" rel="noopener">kstndigital.com</a></p>
   </div>
-  <figure class="r" style="margin:0" role="img" aria-label="Keshav Bhopla"><figcaption><b>Keshav Bhopla</b><span>Director</span></figcaption></figure>
+  <figure class="r" style="margin:0" role="img" aria-label="Keshav Bhopla"><figcaption><b>Keshav Bhopla</b><span>CEO</span></figcaption></figure>
 </div></section>
 
 </section></div></div>

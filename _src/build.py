@@ -1,9 +1,10 @@
 """Build one KSTN Digital deck per spec: py build.py specs/<slug>.json -> ../<slug>/index.html
 
 Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light blue #9ED6FF instead of the yellow.
-4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (message 1 guarantee: +20% private
-treatment revenue in 90 days or you pay nothing + £1,000), Our results (KSTN's dental cases), Let's talk (Book a call to
-Keshav's Cal.com, KSTN x lead logo, kstndigital.com, Keshav's photo). No "reply on LinkedIn" line anywhere.
+4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (message 1: 3 process steps + "if we
+miss the 20% you pay nothing and we send you £1,000"), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
+logos in assets/cases), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
+LinkedIn" line anywhere.
 The last slide always shows Keshav: he takes every call, and the brief keeps Nikhil out of the deck.
 
 Spec fields (JSON):
@@ -20,7 +21,7 @@ import json, sys, os, html, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BG = '#ffffff'   # the slide paper, the logo tool checks against it
 BOOK = 'https://cal.com/keshav-bhopla-pucct2/30min'
-SENDER = ("Keshav Bhopla", "Director", 'keshav.jpg')
+SENDER = ("Keshav Bhopla", "CEO", 'keshav.jpg')   # title: Thomas 2026-12-08
 
 
 def logo_tag(f, company):
@@ -41,6 +42,19 @@ def logo_tag(f, company):
     return f'<img class="clogo" src="../assets/clients/{f}" alt="{html.escape(company)}" style="height:{lh:.3f}em;width:{lh*r:.3f}em">'
 
 
+def case_logos(tpl):
+    """Case study logos on the dark results tiles: same hard gate, checked against the tile colour."""
+    import re
+    sys.path.insert(0, os.path.join(HERE, 'tools')); from logo import guard, checked
+    for f in sorted(set(re.findall(r'\.\./assets/cases/([\w.-]+\.png)', tpl))):
+        p = os.path.join(ROOT, 'assets', 'cases', f)
+        if not os.path.exists(p): sys.exit(f'{f}: case logo missing in assets/cases')
+        meta, bad = checked(p)
+        if not bad: bad = guard(p, '#131410')
+        if bad: sys.exit(f'{f}: case logo is {bad}. Run: py tools/logo.py {f[:-4]} "<Company>" <website> --bg #131410 --out ../assets/cases --on-none text')
+
+
+case_logos(open(os.path.join(HERE, 'template.html'), encoding='utf-8').read())
 for path in sys.argv[1:]:
     sp = json.load(open(path, encoding='utf-8'))
     e = html.escape
