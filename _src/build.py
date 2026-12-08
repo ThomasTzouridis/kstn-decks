@@ -2,7 +2,7 @@
 
 Layout (Thomas 2026-12-07): the Craze & Friends person deck one to one, light blue #9ED6FF instead of the yellow.
 4 slides: Cover (KSTN x lead logo, Prepared for <full name>, team strip), The offer (Keshav 2026-12-08: 15 booked consultations in the
-first 30 days of ads or the first month's fee back; 3 process steps + the guarantee bar), Our results (Safe Smile Implants, Bradstowe Dental, Smile London,
+first 30 days of ads or the first month's fee back; 3 process steps + the guarantee bar), Our results (Keshav 2026-12-08: only Safe Smile Implants, 19 implant patients from £1,650 of Meta ads, and Smile London, 450 to 3,745 visitors a month; Bradstowe is out,
 each with its website as the picture, assets/cases/<slug>.jpg), Let's talk (Book a call to Keshav's Cal.com, kstndigital.com, Keshav Bhopla, CEO). No "reply on
 LinkedIn" line anywhere.
 The last slide shows the sender the lead is talking to on LinkedIn (Thomas 2026-12-08), photos from HeyReach / the team set.
@@ -20,7 +20,7 @@ Spec fields (JSON):
 import json, sys, os, html, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 BG = '#ffffff'   # the slide paper, the logo tool checks against it
-BOOK = 'https://cal.com/keshav-bhopla-pucct2/30min'
+BOOK = 'https://cal.com/keshav-bhopla-pucct2/growth-call'  # Keshav 2026-12-08: campaign-only link, separate from his normal one
 SENDERS = {  # HeyReach sender -> (title, photo in assets/team, focus). Keshav = CEO (Thomas 2026-12-08), Nikhil = partner.
     'Keshav Bhopla': ('CEO', 'keshav.jpg', '50% 15%'),
     'Nikhil Kullar': ('Partner', 'nikhil.jpg', '50% 30%'),
