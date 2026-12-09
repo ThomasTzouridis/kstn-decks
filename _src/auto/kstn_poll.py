@@ -2,7 +2,7 @@
 """KSTN Digital deck poller. Runs on the hub server automation-hub-01 (mac-hub job kstn_decks, every 30 min), checkout ~/kstn-decks.
 Same model as the VistaMails poller (vm_poll.py), no model call except the logo judge inside tools/logo.py.
 
-Every HeyReach campaign "KSTN Digital | <Sender>" (workspace key HEYREACH_KSTN_API_KEY, DRAFT and CANCELED skipped):
+Every HeyReach campaign "KSTN Digital | <Sender>" (workspace key HEYREACH_KSTNDIGITAL_API_KEY, DRAFT and CANCELED skipped):
 1. FIELDS, every lead of the campaign's list: custom field Presentation = https://kstn-cases.com/<slug>/ (the link message 1
    sends) and Calendar = the growth-call link (message 4). Written only when the value differs. slug = tools/slug.py
    (normalizedCompanyName, person_first_name, last name), fixed per LinkedIn profile in the state file.
@@ -225,8 +225,8 @@ def main():
     open(LOCK, 'w').write('%d %s' % (os.getpid(), now()))
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(143))
     try:
-        KEY = env('HEYREACH_KSTN_API_KEY')
-        if not KEY: raise RuntimeError('HEYREACH_KSTN_API_KEY missing in ~/Desktop/AIOS/.env')
+        KEY = env('HEYREACH_KSTNDIGITAL_API_KEY')
+        if not KEY: raise RuntimeError('HEYREACH_KSTNDIGITAL_API_KEY missing in ~/Desktop/AIOS/.env')
         git('pull', '--rebase', '--autostash', '-q')
         state = json.load(open(STATE, encoding='utf-8')) if os.path.exists(STATE) else {}
         slugs = state.setdefault('_slugs', {})
