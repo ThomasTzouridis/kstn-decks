@@ -108,6 +108,16 @@ def name(s):
     return ' '.join(w[:1].upper() + w[1:] for w in s.split(' ')) if s and s == s.lower() else s
 
 
+CRED = re.compile(r"^(dds|dmd|bds|mds|ms|msc|mba|phd|md|bsc|ba|rdh|fagd|magd|faaid|ficoi|daboi|dicoi|mclindent|mfds|mjdf|rcs|pa|pc|pllc|jr|sr|ii|iii|esq|cda|rda|ccd|drph|ma|macsd|mph|dip|pgdip|fds|ffgdp|mfgdp)\.?$", re.I)
+
+
+def clean_last(s):
+    """'Gillespie, DMD, MBA' -> 'Gillespie': the deck says Prepared for <first> <last>, titles and degrees do not belong there."""
+    w = s.split(',')[0].split()
+    while len(w) > 1 and CRED.match(w[-1].replace('.', '')): w.pop()
+    return ' '.join(w)
+
+
 def live_code(slug):
     try:
         r = urllib.request.urlopen(urllib.request.Request(SITE + slug + '/', headers={'User-Agent': 'Mozilla/5.0', 'Cache-Control': 'no-cache'}), timeout=15)
@@ -136,7 +146,7 @@ def leads_of(camps, slugs):
             cf = {(f.get('name') or ''): (f.get('value') or '').strip() for f in (i.get('customFields') or [])}
             low = {k.lower(): v for k, v in cf.items()}
             first = name(low.get('person_first_name') or re.sub(r'^dr\.?\s+', '', (i.get('firstName') or '').strip(), flags=re.I))
-            last = name((i.get('lastName') or '').strip())
+            last = name(clean_last((i.get('lastName') or '').strip()))
             company = cap((low.get('normalizedcompanyname') or i.get('companyName') or '').strip())
             if not company: continue
             s = slugs.get(lid)
