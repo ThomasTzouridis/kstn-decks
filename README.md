@@ -18,4 +18,6 @@ Only the lead slots change: company, full name, logo. Template made by porting `
 Visual check: also on the server (screenshot desktop 1280x720 and phones 390x844, 360x640), never on the PC.
 
 ## Hosting
-Repo `ThomasTzouridis/kstn-decks` (public), GitHub Pages on `main` /. Deck URL: `https://kstn-cases.com/<slug>/` (GitHub Pages custom domain since 2026-12-08, registered on the Spaceship ActiScale account, 4 A records to GitHub Pages + www CNAME, file `CNAME` in the repo root). Push = live in about a minute. No tracking beacon yet.
+**Private repo, public links (HARD RULE, Thomas 2026-12-23):** the GitHub repo is always private, the deck links always open for anyone without a login. Needs GitHub Pro on `ThomasTzouridis`. Steps and current status per repo: `Desktop\Presentations\README.md`, section "Private repo, public links".
+
+Repo `ThomasTzouridis/kstn-decks`, GitHub Pages on `main` /. Deck URL: `https://kstn-cases.com/<slug>/` (GitHub Pages custom domain since 2026-12-08, registered on the Spaceship ActiScale account, 4 A records to GitHub Pages + www CNAME, file `CNAME` in the repo root). Push = live in about a minute. No tracking beacon yet.
